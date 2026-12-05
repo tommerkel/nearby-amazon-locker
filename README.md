@@ -1,29 +1,27 @@
-# Welcome to your Lovable project
+# Locker Finder
 
-This project was built with [Lovable](https://lovable.dev).
+A small web app that uses the visitor's location to find nearby **Amazon Lockers** in Germany and shows their opening hours, distance and Google Maps directions.
 
-## Build with Lovable
+> ⚠️ **Disclaimer:** This is an unofficial project and is **not affiliated with, endorsed by or supported by Amazon**. It uses an **undocumented internal Amazon.de endpoint** (`/location_selector/fetch_locations`) that may change, break or be blocked at any time. Use at your own risk and respect Amazon's terms of service.
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+## Features
+- One-tap "Find lockers near me" using browser geolocation
+- At least 6 nearest lockers (search widens automatically when needed)
+- Today's status plus full weekly opening hours
+- Turn-by-turn directions link to Google Maps
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## How it works
+The browser sends coordinates to a server function (`src/lib/lockers.functions.ts`), which calls the Amazon endpoint (it is not CORS-enabled), keeps only results with `accessPointType === "LOCKER"`, de-duplicates and sorts them by distance.
 
-## Development
+## Tech stack
+TanStack Start (React 19, TanStack Router), Vite, Tailwind CSS v4, deployed on Cloudflare Workers.
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+## Getting started
+```bash
+bun install
+bun run dev
 ```
+Open http://localhost:8080 and allow location access.
 
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+## License
+MIT

@@ -104,7 +104,7 @@ function LockerCard({ locker }: { locker: Locker }) {
   const today = DAYS[new Date().getDay()] ?? "";
   const todayHours = locker.operationalInfo.find((o) => o.day === today)?.hours;
   const closedToday = !todayHours || todayHours.toUpperCase() === "CLOSED";
-  const maps = `https://www.google.com/maps/search/?api=1&query=${locker.latitude},${locker.longitude}`;
+  const maps = `https://www.google.com/maps/dir/?api=1&destination=${locker.latitude},${locker.longitude}`;
   return (
     <li className="flex flex-col rounded-lg border bg-card p-5 shadow-sm">
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
@@ -139,7 +139,7 @@ function LockerCard({ locker }: { locker: Locker }) {
         )}
       </div>
       <a href={maps} target="_blank" rel="noreferrer" className="mt-4 text-sm font-semibold text-link hover:underline">
-        Open in Maps →
+        Directions in Google Maps →
       </a>
     </li>
   );
