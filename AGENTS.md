@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Amazon locker lookups go through the findLockers server function (src/lib/lockers.functions.ts), never from the browser: the Amazon endpoint is undocumented and not CORS-enabled.
